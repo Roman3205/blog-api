@@ -8,7 +8,6 @@ import type { CorsOptions } from 'cors';
 import limiter from '@/lib/express_rate_limit';
 import Routes from '@/routes/v1';
 import { connectDb, disconnectDb } from '@/lib/mongoose';
-import { logger } from '@/lib/winston';
 
 const app = express();
 
@@ -35,10 +34,10 @@ app.use(limiter);
         app.use('/api/v1', Routes)
 
         app.listen(config.PORT, () => {
-            logger.info(`Server is running on http://localhost:${config.PORT}`);
+            console.log(`Server is running on http://localhost:${config.PORT}`);
         })
     } catch (error) {
-        logger.error('Failed to start a server', error) 
+        console.log('Failed to start a server', error) 
 
         if (process.env.NODE_ENV === 'production') process.exit(1)
     }
@@ -47,10 +46,9 @@ app.use(limiter);
 const handleServerShutdown = async () => {
     try {
         await disconnectDb()
-        logger.warn('Shutting down server...')
         process.exit(0)
     } catch (error) {
-        logger.error('Error during server shutdown', error)
+        console.log('Error during server shutdown', error)
     }
 }
 

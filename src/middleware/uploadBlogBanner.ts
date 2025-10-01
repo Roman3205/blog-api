@@ -1,4 +1,3 @@
-import { logger } from "@/lib/winston";
 import Blog from "@/models/blog";
 import type {Request, Response, NextFunction} from 'express'
 import uploadToCloudinary from "@/lib/cloudinary";
@@ -30,7 +29,7 @@ const uploadBlogBanner = (method: 'post' | 'put') => {
             const blog = await Blog.findById(blogId).select('banner.publicId')
 
             const data = await uploadToCloudinary(req.file.buffer,
-                // blog?.banner.publicId.replace('blog-api/', '')
+                blog?.banner.publicId.replace('blog-api/', '')
             )
 
             if (!data) {
@@ -47,8 +46,7 @@ const uploadBlogBanner = (method: 'post' | 'put') => {
             req.body.banner = newBanner
             next()
         } catch(error: UploadApiErrorResponse | any) {
-            res.status(error.http_code).json({ message: 'Internal server error' });
-            logger.error('Error during user authorization', error);
+            res.status(error.http_code).json({ message: 'Internal server error', error });
         }
     }
 }

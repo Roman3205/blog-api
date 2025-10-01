@@ -1,5 +1,4 @@
 import { JsonWebTokenError, TokenExpiredError } from "jsonwebtoken";
-import { logger } from "@/lib/winston";
 import Token from "@/models/token";
 import type { Request, Response } from "express";
 import { generateAccessToken, verifyAccessToken, verifyRefreshToken } from "@/lib/jwt";
@@ -44,8 +43,7 @@ const refreshToken = async (req: Request, res: Response) => {
 
             return
         }
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during token refresh', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 }
 

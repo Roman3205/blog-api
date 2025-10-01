@@ -1,6 +1,5 @@
 import DOMPurify from "dompurify";
 import {JSDOM} from "jsdom";
-import { logger } from "@/lib/winston";
 import type {Request, Response} from 'express'
 import Blog from "@/models/blog";
 import type { IBlog } from "@/models/blog";
@@ -29,8 +28,7 @@ const createBlog = async (req: Request, res: Response): Promise<void> => {
             blog: newBlog
         })
     } catch (error) {
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during user logout', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 }
 

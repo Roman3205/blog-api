@@ -25,6 +25,10 @@ export const IUserSchema = z.object({
 
 export const IBlogCreateSchema = z.object({
     title: z.string().max(180),
-    content: z.string(),
+    content: z.string().max(1000),
     status: z.literal(['draft', 'published']).optional()
+})
+
+export const ICommentCreateSchema = z.object({
+    content: z.string().max(1000)
 })

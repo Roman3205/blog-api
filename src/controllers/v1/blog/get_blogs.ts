@@ -1,4 +1,3 @@
-import { logger } from "@/lib/winston"
 import User from "@/models/user"
 import Blog from "@/models/blog"
 import type {Request, Response} from 'express'
@@ -22,7 +21,7 @@ const getBlogs = async (req: Request, res: Response): Promise<void> => {
 
         const user = await User.findById(userId).select('role')
         const query: QueryType = {}
-        if(user?.role == 'admin') {
+        if(user?.role === 'user') {
             query.status = 'published'
         }
 
@@ -30,8 +29,7 @@ const getBlogs = async (req: Request, res: Response): Promise<void> => {
     
         res.status(200).json({limit, offset, total, blogs})
     } catch (error) {
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during getting all blogs', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 }
 

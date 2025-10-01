@@ -1,4 +1,3 @@
-import { logger } from "@/lib/winston";
 import User from "@/models/user";
 import type {Request, Response } from 'express'
 
@@ -15,8 +14,7 @@ const getUser = async (req: Request, res: Response): Promise<void> => {
 
         res.status(200).json({user})
     } catch (error) {
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during getting user', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 }
 

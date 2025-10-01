@@ -1,4 +1,3 @@
-import { logger } from "@/lib/winston";
 import config from "@/config";
 import type { Request, Response } from "express";
 import User from "@/models/user";
@@ -35,9 +34,7 @@ const register = async (req: Request, res: Response): Promise<void> => {
 
         const newUser = new User({
             username,
-            email,
-            password,
-            role
+            ...validator.data
         })
 
         await newUser.save()
@@ -46,7 +43,6 @@ const register = async (req: Request, res: Response): Promise<void> => {
         const refreshToken = generateRefreshToken(newUser._id)
 
         await Token.create({token: refreshToken, userId: newUser._id})
-        logger.info(`Refresh token created for user: ${newUser._id}`)
 
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
@@ -56,10 +52,8 @@ const register = async (req: Request, res: Response): Promise<void> => {
         })
 
         res.status(201).json({ user: newUser, message: 'User registered successfully', accessToken });
-        logger.info(`New user registered: ${newUser._id}`);
     } catch (error) {
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during user registration', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 };
 

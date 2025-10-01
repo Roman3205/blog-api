@@ -1,4 +1,3 @@
-import {logger} from '@/lib/winston'
 import User from '@/models/user'
 import type {Request,Response,NextFunction} from 'express'
 
@@ -26,8 +25,7 @@ const authorize = (roles: AuthRole[]) => {
 
             return next()
         } catch (error) {
-            res.status(500).json({ message: 'Internal server error' });
-            logger.error('Error during user authorization', error);
+            res.status(500).json({ message: 'Internal server error', error });
         }
     }
 }

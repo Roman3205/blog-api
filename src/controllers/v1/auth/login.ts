@@ -1,5 +1,4 @@
 import { generateAccessToken, generateRefreshToken } from "@/lib/jwt";
-import { logger } from "@/lib/winston";
 import config from "@/config";
 import User from "@/models/user";
 import Token from "@/models/token";
@@ -38,7 +37,6 @@ const login = async (req: Request, res: Response): Promise<void> => {
         const refreshToken = generateRefreshToken(user._id)
     
         await Token.create({token: refreshToken, userId: user._id})
-        logger.info(`Refresh token created for user: ${user._id}`)
     
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
@@ -48,10 +46,8 @@ const login = async (req: Request, res: Response): Promise<void> => {
         })
     
         res.status(201).json({ user: user, message: 'User logged in successfully', accessToken });
-        logger.info(`New user registered: ${user._id}`);
     } catch (error) {
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during user login', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 }
 

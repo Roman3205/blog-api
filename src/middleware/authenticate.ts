@@ -1,6 +1,5 @@
 import { JsonWebTokenError, TokenExpiredError } from "jsonwebtoken";
 import { verifyAccessToken } from "@/lib/jwt";
-import { logger } from "@/lib/winston";
 import type {Request, Response, NextFunction} from 'express'
 import type { Types } from "mongoose";
 
@@ -32,8 +31,7 @@ const authenticate = async (req: Request, res: Response, next: NextFunction): Pr
             return
         }
 
-        res.status(500).json({ message: 'Internal server error' });
-        logger.error('Error during user authentication', error);
+        res.status(500).json({ message: 'Internal server error', error });
     }
 }
 
